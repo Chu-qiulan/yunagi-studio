@@ -1,12 +1,14 @@
 # 夕凪 · Yunagi Studio
 
-**[下载离线版 / Download the offline ZIP](https://github.com/Chu-qiulan/yunagi-studio/raw/refs/heads/main/downloads/Yunagi-Studio-0.1.zip)**　·　[English](#english)　·　[旧版工程 / Legacy files](docs/legacy.md)
+**[直接打开网页版 / Open Studio](https://chu-qiulan.github.io/yunagi-studio/)**　·　**[下载离线版 / Download the offline ZIP](https://github.com/Chu-qiulan/yunagi-studio/raw/refs/heads/main/downloads/Yunagi-Studio-0.1.zip)**　·　[English](#english)　·　[旧版工程 / Legacy files](docs/legacy.md)
 
 给小猫换个发色，把耳尖涂成喜欢的颜色，再让她挥挥手。夕凪是一间轻量的低多边形人物工作室，在浏览器里就能捏人、改线框、画贴图。无需登录或安装软件。
 
 ![Mikan 的五官调节界面](docs/studio.png)
 
 ## 第一次打开
+
+想马上试试？[点这里打开夕凪](https://chu-qiulan.github.io/yunagi-studio/)，不用下载，直接从第 3 步开始。想在没网的地方用，请按下面三步操作。
 
 1. 点上面的 **下载离线版**。在「下载」文件夹里找到 **Yunagi-Studio-0.1.zip**，右键选择「全部解压」。
 2. 打开解压后的文件夹，用电脑上的 Chrome 或 Edge 打开 **index.html**。如果文件扩展名被隐藏，它看起来就叫 **index**。
@@ -30,6 +32,8 @@
 外部模型会按当前姿势合并成静态网格、居中并统一尺寸，可以改点和绘画。基础颜色和贴图会重新采样到 2048 × 2048 图集。原始骨骼、动画、物理材质和 OBJ 的 MTL 不保留。请留好原文件。重新打开导出的 GLB 也会走静态导入流程，要保留滑块和动作，请保存 **.yunagi**。
 
 ## English
+
+**[Open Studio in your browser](https://chu-qiulan.github.io/yunagi-studio/)** and jump to step 2, or download the offline copy below.
 
 Give Mikan a new haircut, paint a single ear tip and watch her wave. Shape, Mesh, Paint and Pose share the same low-poly character. Your models stay on your computer.
 
