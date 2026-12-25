@@ -4,6 +4,8 @@
 
 给小猫换个发色，把耳尖涂成喜欢的颜色，再让她挥挥手。夕凪是一间轻量的低多边形人物工作室，在浏览器里就能捏人、改线框、画贴图。无需登录或安装软件。
 
+**可以拿去做游戏、动画或商用吗？** 可以。自带的 Mikan、Maple 和示例图片采用 [CC0 1.0](NOTICE.md)，可修改、分享和商用，无需署名。编辑器代码采用 [MIT](LICENSE)。你添加的作品不会自动公开或变成 CC0，外部素材按原授权使用。
+
 ![Mikan 的五官调节界面](docs/studio.png)
 
 ## 第一次打开
@@ -39,6 +41,8 @@
 
 Give Mikan a new haircut, paint a single ear tip and watch her wave. Shape, Mesh, Paint and Pose share the same low-poly character. Your models stay on your computer.
 
+**Can I use these characters in a game or sell my work?** Yes. Mikan, Maple and the sample images are [CC0 1.0](NOTICE.md). You can adapt, share and sell them without credit. The editor code uses [MIT](LICENSE). Your additions stay yours. Imported assets keep their original terms.
+
 ![Maple, the included project, in the English interface](docs/maple.png)
 
 **Blank preview or unresponsive buttons?** [Try compatibility mode](https://chu-qiulan.github.io/yunagi-studio/?compat=1). It starts automatically when WebGL 2 is unavailable. Preview may be slower. Editing, saving and exporting still work.
@@ -50,4 +54,4 @@ Give Mikan a new haircut, paint a single ear tip and watch her wave. Shape, Mesh
 
 **Other models** · Drop GLB, glTF with its local files, OBJ, FBX, PLY or STL. Use uncompressed low-poly meshes under 128 MB and up to 65,536 triangles. Imports become centered, resized static meshes. Base colors are baked into a 2048 × 2048 atlas. Source rigs, animations, PBR materials and OBJ material libraries are not retained. Keep the originals. Save a **.yunagi** file to keep your editable character.
 
-[旧版转换 / Legacy converter](docs/legacy.md) · [开发与测试 / Development](docs/development.md) · [MIT](LICENSE) · [署名 / Credits](NOTICE.md)
+[旧版转换 / Legacy converter](docs/legacy.md) · [开发与测试 / Development](docs/development.md) · [编辑器 / Editor · MIT](LICENSE) · [素材 / Assets · CC0](NOTICE.md) · [CC0 全文 / Legal text](licenses/CC0-1.0.txt)

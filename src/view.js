@@ -228,6 +228,15 @@ export function viewport(stage, canvas) {
       clips = motion(bones);
     } else mesh = new T.Mesh(g, material);
     mesh.name = 'Yunagi';
+    // Attach provenance only to the bundled base, never license a user's entire export.
+    if (!project.source) {
+      mesh.userData.yunagiBaseAsset = {
+        name: 'Mikan',
+        license: 'CC0-1.0',
+        url: 'https://creativecommons.org/publicdomain/zero/1.0/',
+        scope: 'Bundled base character only. Excludes user modifications and imported content.',
+      };
+    }
     scene.add(mesh);
     mesh.frustumCulled = false;
     material.polygonOffset = mode === 1 || wire;

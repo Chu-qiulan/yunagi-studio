@@ -9,7 +9,10 @@ const result = await build({
   minify: true,
   legalComments: 'inline',
 });
-const notices = ['LICENSE', 'licenses/three.txt', 'licenses/fflate.txt'].map(read).join('\n');
+const notices = [
+  'NOTICE.md', 'LICENSE', 'licenses/CC0-1.0.txt', 'licenses/three.txt', 'licenses/fflate.txt',
+].map(read).join('\n');
+if (notices.includes('*/')) throw Error('Unsafe comment terminator in license text');
 const html = read('src/page.html.in')
   .replace('/*styles*/', () => read('src/ui.css'))
   .replace('/*bundle*/', () =>

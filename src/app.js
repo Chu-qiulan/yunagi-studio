@@ -847,6 +847,10 @@ $('help').onclick = () =>
         '可拖入 GLB、glTF 及配套文件、OBJ、FBX、PLY、STL。外部模型转换为静态三角网格，最多 65,536 面。',
         'Drop a GLB, glTF with dependencies, OBJ, FBX, PLY or STL. Imports become static meshes up to 65,536 triangles.',
       ),
+      tr(
+        '编辑器代码采用 MIT。自带的 Mikan 和 Maple 素材采用 CC0 1.0，可商用，无需署名。你添加或导入的内容保留原有权利。',
+        'Editor code uses MIT. Mikan and Maple assets are CC0 1.0, free for commercial use without credit. Your additions and imports keep their own terms.',
+      ),
     ],
     [
       [

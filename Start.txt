@@ -4,8 +4,10 @@
 点「打开 / 导入」选择 examples 文件夹的 Maple.yunagi 即可试用另一套配色。
 点右上角的问号查看操作说明。用「保存工程」保存可以继续修改的 .yunagi 文件。
 不需要安装。删除解压的文件夹即可，注意先收好自己保存的作品。
+编辑器代码采用 MIT。Mikan 和 Maple 自带素材采用 CC0 1.0，商用无需署名。你的新增内容及导入素材保留原有权利。详见 NOTICE.md。
 
 Extract the ZIP, then open index.html in Chrome or Edge.
 Choose Open / Import and select examples/Maple.yunagi to try another look.
 Click ? for help. Save project downloads an editable .yunagi file.
 No installation required. Keep your work before deleting this folder.
+Editor code uses MIT. Mikan and Maple assets are CC0 1.0, free for commercial use without credit. Your additions and imports keep their own terms. See NOTICE.md.

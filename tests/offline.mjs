@@ -6,6 +6,11 @@ import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { character, defaults } from '../src/character.js';
 import { geometry } from '../src/atlas.js';
+const html = readFileSync('index.html', 'utf8');
+for (const file of ['NOTICE.md', 'LICENSE', 'licenses/CC0-1.0.txt', 'licenses/three.txt', 'licenses/fflate.txt']) {
+  assert.ok(html.includes(readFileSync(file, 'utf8').replaceAll('\r\n', '\n').trim()), file);
+}
+const glbJSON = (bytes) => JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)).toString());
 const project = { edits: {}, split: {} };
 const a = geometry(character(defaults), project),
   b = geometry(character({ ...defaults, legs: 118, hairScale: 110 }), project);
@@ -87,7 +92,13 @@ try {
   }
   await click('#lang');
   assert.equal(await p.textContent('#mode0'), '造型');
+  await click('#help');
+  assert.match(await p.textContent('#inside'), /MIT.*CC0 1\.0/);
+  await click('#close');
   await click('#lang');
+  await click('#help');
+  assert.match(await p.textContent('#inside'), /MIT.*CC0 1\.0/);
+  await click('#close');
   await p.fill('#n-waist', '118');
   await p.press('#n-waist', 'Tab');
   await click('#mode2');
@@ -121,7 +132,11 @@ try {
   const glb = await get('#export');
   writeFileSync('checks/mikan.glb', glb);
   await check(glb);
-  const doc = JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12)).toString());
+  const doc = glbJSON(glb);
+  const origin = doc.nodes.find((n) => n.mesh !== undefined).extras.yunagiBaseAsset;
+  assert.equal(origin.license, 'CC0-1.0');
+  assert.match(origin.scope, /Excludes user modifications/);
+  assert.ok(!doc.asset.license);
   assert.equal(doc.animations.length, 2);
   assert.equal(doc.skins.length, 1);
   await click('#new');
@@ -133,11 +148,19 @@ try {
   await load('checks/mikan.glb');
   await p.waitForFunction(() => document.querySelector('#caption').textContent.includes('MESH'));
   await p.screenshot({ path: 'checks/roundtrip.png' });
-  await check(await get('#export'));
+  const imported = await get('#export');
+  await check(imported);
+  assert.doesNotMatch(JSON.stringify(glbJSON(imported)), /CC0|yunagiBaseAsset/);
   const raw = Buffer.from('v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n');
   await load({ name: 'sample.obj', mimeType: 'text/plain', buffer: raw });
   await p.waitForFunction(() => document.querySelector('#caption').textContent.includes('sample'));
-  await check(await get('#export'));
+  const objExport = await get('#export');
+  await check(objExport);
+  assert.doesNotMatch(JSON.stringify(glbJSON(objExport)), /CC0|yunagiBaseAsset/);
+  await load('examples/Maple.yunagi');
+  await p.waitForFunction(() => document.querySelector('#caption').textContent.includes('Maple'));
+  const maple = glbJSON(await get('#export'));
+  assert.equal(maple.nodes.find((n) => n.mesh !== undefined).extras.yunagiBaseAsset.license, 'CC0-1.0');
   console.log('OBJ / GLB OK');
   const legacyPath = process.argv.slice(2).find((arg) => arg !== '--compat');
   if (legacyPath)

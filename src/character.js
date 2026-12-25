@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// The bundled Mikan character asset is CC0-1.0. See NOTICE.md for scope.
 // Mikan, an original procedural cat courier. +Y is up, +Z faces the viewer.
 // Parameter changes never reorder triangles, including accessories.
 import { Color, Vector3 } from 'three';
