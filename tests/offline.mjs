@@ -62,6 +62,16 @@ try {
     if (report.issues.numErrors) console.log(report.issues.messages.slice(0, 4));
     assert.equal(report.issues.numErrors, 0);
   };
+  // Both the old source bookmark and the normal offline entry must start the editor.
+  const suffix = compat ? '?compat=1' : '';
+  await p.goto(pathToFileURL(resolve('src/page.html')).href + suffix, { waitUntil: 'commit' });
+  await p.waitForURL(pathToFileURL(resolve('index.html')).href + suffix);
+  await p.waitForSelector('#mode0');
+  if (compat) assert.equal(await p.getAttribute('#stage', 'data-renderer'), 'software');
+  await click('#mode2');
+  await p.waitForSelector('#preview');
+  assert.equal(await p.textContent('#mode0'), 'Shape');
+  assert.equal(await p.locator('#startup').count(), 0);
   await goto();
   await p.waitForSelector('#mode0');
   assert.equal(await p.locator('#startup').count(), 0);

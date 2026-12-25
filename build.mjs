@@ -10,7 +10,7 @@ const result = await build({
   legalComments: 'inline',
 });
 const notices = ['LICENSE', 'licenses/three.txt', 'licenses/fflate.txt'].map(read).join('\n');
-const html = read('src/page.html')
+const html = read('src/page.html.in')
   .replace('/*styles*/', () => read('src/ui.css'))
   .replace('/*bundle*/', () =>
     ('/*\n' + notices + '\n*/\n' + result.outputFiles[0].text).replace(/<\/script/gi, '<\\/script'),
