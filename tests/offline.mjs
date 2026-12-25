@@ -13,7 +13,11 @@ assert.deepEqual(a.geo.attributes.uv.array, b.geo.attributes.uv.array);
 const sub = geometry(character(defaults), { ...project, split: { 4: true } });
 assert.deepEqual(a.geo.attributes.uv.array.slice(30), sub.geo.attributes.uv.array.slice(42));
 mkdirSync('checks', { recursive: true });
-const browser = await chromium.launch({ channel: 'chrome', args: ['--enable-unsafe-swiftshader'] });
+const compat = process.argv.includes('--compat');
+const browser = await chromium.launch({
+  channel: 'chrome',
+  args: [compat ? '--disable-webgl' : '--enable-unsafe-swiftshader'],
+});
 try {
   const p = await browser.newPage({
     locale: 'en',
@@ -59,6 +63,18 @@ try {
     assert.equal(report.issues.numErrors, 0);
   };
   await goto();
+  await p.waitForSelector('#mode0');
+  assert.equal(await p.locator('#startup').count(), 0);
+  if (compat) {
+    assert.equal(await p.getAttribute('#stage', 'data-renderer'), 'software');
+    const visiblePixels = await p.locator('#stage canvas:last-of-type').evaluate((canvas) => {
+      const rgba = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+      let count = 0;
+      for (let i = 3; i < rgba.length; i += 4) if (rgba[i]) count++;
+      return count;
+    });
+    assert.ok(visiblePixels > 10000, 'Compatibility viewport must display the model');
+  }
   await click('#lang');
   assert.equal(await p.textContent('#mode0'), '造型');
   await click('#lang');
@@ -113,9 +129,10 @@ try {
   await p.waitForFunction(() => document.querySelector('#caption').textContent.includes('sample'));
   await check(await get('#export'));
   console.log('OBJ / GLB OK');
-  if (process.argv[2])
+  const legacyPath = process.argv.slice(2).find((arg) => arg !== '--compat');
+  if (legacyPath)
     for (let i = 0; i < 6; i++) {
-      await load(resolve(process.argv[2], 'legacy-' + i + '.yunagi'));
+      await load(resolve(legacyPath, 'legacy-' + i + '.yunagi'));
       const saved = JSON.parse(await get('#save'));
       assert.equal(saved.source.legacy, i);
       if (i === 5) {

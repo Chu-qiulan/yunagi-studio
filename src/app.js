@@ -8,6 +8,7 @@ const $ = (id) => document.getElementById(id),
   base = sheet(),
   ink = sheet(),
   surface = sheet();
+surface.getContext('2d', { willReadFrequently: true });
 const view = viewport($('stage'), surface),
   canvas = view.el,
   inkCtx = ink.getContext('2d', { willReadFrequently: true });
@@ -877,4 +878,7 @@ draw(true);
 view.fit();
 render();
 buttons();
-note(tr('试着拖动右侧滑块 · 点 ? 查看教程或恢复草稿', 'Try a slider · ? for help or draft recovery'));
+$('startup').remove();
+note($('stage').dataset.renderer === 'software'
+  ? tr('兼容模式 · 可正常编辑和保存，预览速度可能稍慢', 'Compatibility mode · Preview may run slower')
+  : tr('试着拖动右侧滑块 · 点 ? 查看教程或恢复草稿', 'Try a slider · ? for help or draft recovery'));

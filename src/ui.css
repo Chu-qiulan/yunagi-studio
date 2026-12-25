@@ -8,6 +8,20 @@
   --muted: #77718b;
   --paper: #fbfafd;
 }
+#startup {
+  position: fixed;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(470px, 94vw);
+  border-radius: 16px;
+  background: white;
+  line-height: 1.8;
+  padding: 20px;
+  z-index: 10;
+  box-shadow: 0 12px 40px #37285722;
+}
+#startup a { color: var(--accent); }
 body {
   margin: 0;
   color: var(--ink);
@@ -17,6 +31,7 @@ body {
     'Microsoft YaHei',
     sans-serif;
   display: grid;
+  height: 100vh;
   height: 100dvh;
   grid-template-rows: 64px 1fr 32px;
   overflow: hidden;

@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node tests/offline.mjs && node tests/formats.mjs"
+    "test": "node tests/offline.mjs && node tests/offline.mjs --compat && node tests/formats.mjs"
   },
   "dependencies": {
     "three": "0.180.0"

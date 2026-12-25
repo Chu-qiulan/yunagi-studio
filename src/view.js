@@ -1,11 +1,23 @@
 import * as T from 'three';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { geometry } from './atlas.js';
+import { softwareViewport } from './software.js';
 export function viewport(stage, canvas) {
-  const renderer = new T.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
-  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
-  const el = renderer.domElement;
+  const el = document.createElement('canvas');
   stage.prepend(el);
+  let renderer, software;
+  if (new URLSearchParams(location.search).get('compat') !== '1') {
+    try {
+      const context = el.getContext('webgl2', { alpha: true, antialias: true, preserveDrawingBuffer: true });
+      if (context) {
+        renderer = new T.WebGLRenderer({ canvas: el, context, alpha: true });
+        renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+      }
+    } catch (error) {
+      renderer = null;
+      console.warn('WebGL 2 unavailable', error);
+    }
+  }
   const scene = new T.Scene(),
     camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.01, 100);
   const sun = new T.DirectionalLight(0xfff4e6, 2.05);
@@ -63,6 +75,24 @@ export function viewport(stage, canvas) {
   );
   highlight.renderOrder = 10;
   scene.add(highlight);
+  function useSoftware() {
+    if (software) return;
+    software = softwareViewport(texture);
+    stage.dataset.renderer = 'software';
+    // Keep all pointer handlers and pointer capture on the original surface.
+    el.style.opacity = '0';
+    software.canvas.style.pointerEvents = 'none';
+    el.after(software.canvas);
+    software.resize(stage.clientWidth, stage.clientHeight);
+  }
+  if (!renderer) useSoftware();
+  else {
+    stage.dataset.renderer = 'webgl2';
+    el.addEventListener('webglcontextlost', () => {
+      useSoftware();
+      draw();
+    });
+  }
   function draw() {
     const W = stage.clientWidth,
       H = stage.clientHeight;
@@ -83,10 +113,20 @@ export function viewport(stage, canvas) {
       highlight.position.fromArray(v);
       highlight.scale.setScalar((span * 6) / H);
     }
-    renderer.render(scene, camera);
+    if (!software) {
+      try {
+        renderer.render(scene, camera);
+        return;
+      } catch (error) {
+        console.warn('Switching to software preview', error);
+        useSoftware();
+      }
+    }
+    software.render(mesh, camera, mode === 1 || wire, mode === 1, highlight);
   }
   new ResizeObserver(() => {
-    renderer.setSize(stage.clientWidth, stage.clientHeight, false);
+    if (software) software.resize(stage.clientWidth, stage.clientHeight);
+    else renderer.setSize(stage.clientWidth, stage.clientHeight, false);
     draw();
   }).observe(stage);
   function fit(head = false) {

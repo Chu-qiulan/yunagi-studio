@@ -8,6 +8,8 @@
 
 ## 第一次打开
 
+**打开后看不到人物或按钮没反应？** [点这里进入兼容模式](https://chu-qiulan.github.io/yunagi-studio/?compat=1)。浏览器无法启用 WebGL 2 时，编辑器会自动改用兼容模式。预览可能慢一些，仍能编辑、保存和导出。
+
 想马上试试？[点这里打开夕凪](https://chu-qiulan.github.io/yunagi-studio/)，不用下载，直接从第 3 步开始。想在没网的地方用，请按下面三步操作。
 
 1. 点上面的 **下载离线版**。在「下载」文件夹里找到 **Yunagi-Studio-0.1.zip**，右键选择「全部解压」。
@@ -39,7 +41,9 @@ Give Mikan a new haircut, paint a single ear tip and watch her wave. Shape, Mesh
 
 ![Maple, the included project, in the English interface](docs/maple.png)
 
-1. **[Download the ZIP](https://github.com/Chu-qiulan/yunagi-studio/raw/refs/heads/main/downloads/Yunagi-Studio-0.1.zip)** and choose **Extract All**. Open **index.html** in desktop Chrome or Edge with WebGL 2 enabled. No account or installation needed.
+**Blank preview or unresponsive buttons?** [Try compatibility mode](https://chu-qiulan.github.io/yunagi-studio/?compat=1). It starts automatically when WebGL 2 is unavailable. Preview may be slower. Editing, saving and exporting still work.
+
+1. **[Download the ZIP](https://github.com/Chu-qiulan/yunagi-studio/raw/refs/heads/main/downloads/Yunagi-Studio-0.1.zip)** and choose **Extract All**. Open **index.html** in desktop Chrome or Edge. No account or installation needed.
 2. Try **Shape → Palette** or choose **Open / Import → examples → Maple.yunagi**. Right-drag to orbit, scroll to zoom and Shift-drag to pan.
 3. In **Mesh**, drag a point or enter offsets in millimeters. Split a triangle to add a center point. Unsplit removes that point. **Paint** directly on the model. Disable **Mirror X** to paint one ear. Use **B / E / I** for brush, eraser and eyedropper. **Ctrl + Z / Y** undoes or redoes.
 4. **Save project** keeps sliders, edits and paint together. **?** lets you recover the latest local draft when browser storage is available. **Export GLB** includes the built-in character’s skeleton and Breeze and Hello clips. You can also export layer and texture PNGs.
