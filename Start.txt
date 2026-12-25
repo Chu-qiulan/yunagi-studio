@@ -1,0 +1,11 @@
+夕凪 · Yunagi Studio 0.1
+
+解压整个压缩包，然后用 Chrome 或 Edge 打开 index.html。
+点「打开 / 导入」选择 examples 文件夹的 Maple.yunagi 即可试用另一套配色。
+点右上角的问号查看操作说明。用「保存工程」保存可以继续修改的 .yunagi 文件。
+不需要安装。删除解压的文件夹即可，注意先收好自己保存的作品。
+
+Extract the ZIP, then open index.html in Chrome or Edge.
+Choose Open / Import and select examples/Maple.yunagi to try another look.
+Click ? for help. Save project downloads an editable .yunagi file.
+No installation required. Keep your work before deleting this folder.
